@@ -1,0 +1,45 @@
+name: water_reminder
+description: Su içmeyi hatırlatan mobil uygulama - susamış karakter ve zincir serileri.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.9.4
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  provider: ^6.1.2
+  intl: ^0.20.2
+  lottie: ^3.1.2
+  shared_preferences: ^2.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.13
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+  fonts: []
+
+# Uygulama ikonu: assets/icon/app_icon.png (1024x1024) ekleyip
+# "dart run flutter_launcher_icons" çalıştırın.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  # Android için arka plan rengi (isteğe bağlı)
+  adaptive_icon_background: "#0D7B8E"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"

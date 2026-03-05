@@ -1,0 +1,8 @@
+# Android release imzalama ayarları (gerçek değerleri BURAYA YAZMAYIN)
+# Bu dosyayı kopyalayıp "key.properties" adıyla kaydedin ve değerleri doldurun.
+# key.properties dosyası .gitignore'da olduğu için GitHub'a yüklenmez.
+
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=upload-keystore.jks
