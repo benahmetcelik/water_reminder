@@ -44,6 +44,7 @@ class NotificationService {
 
     if (Platform.isAndroid) {
       await _requestAndroidPermission();
+      await _createAndroidChannel();
     }
     if (Platform.isIOS) {
       await _requestIosPermission();
@@ -68,6 +69,34 @@ class NotificationService {
       await androidPlugin.requestNotificationsPermission();
     }
   }
+
+  /// Android 8+ için bildirim kanalını yüksek öncelikle oluşturur.
+  /// Kanal bir kez oluşturulunca cihazda önceliği değiştirilemez; bu yüzden
+  /// uygulama açılışında high importance ile oluşturuyoruz.
+  Future<void> _createAndroidChannel() async {
+    final androidPlugin = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (androidPlugin == null) return;
+    const channel = AndroidNotificationChannel(
+      'water_reminder_channel',
+      'Su Hatırlatmaları',
+      description: 'Günlük su içme hatırlatmaları',
+      importance: Importance.high,
+      playSound: true,
+      enableVibration: true,
+    );
+    await androidPlugin.createNotificationChannel(channel);
+  }
+
+  static AndroidNotificationDetails get _androidDetails => const AndroidNotificationDetails(
+    'water_reminder_channel',
+    'Su Hatırlatmaları',
+    channelDescription: 'Günlük su içme hatırlatmaları',
+    importance: Importance.high,
+    priority: Priority.high,
+    playSound: true,
+    enableVibration: true,
+  );
 
   Future<void> rescheduleAll(SettingsRepository settings) async {
     await _plugin.cancelAll();
@@ -99,13 +128,7 @@ class NotificationService {
       body,
       scheduled,
       NotificationDetails(
-        android: AndroidNotificationDetails(
-          'water_reminder_channel',
-          'Su Hatırlatmaları',
-          channelDescription: 'Günlük su içme hatırlatmaları',
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-        ),
+        android: _androidDetails,
         iOS: const DarwinNotificationDetails(),
       ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
@@ -124,13 +147,7 @@ class NotificationService {
       'Su Hatırlatıcı',
       body,
       NotificationDetails(
-        android: AndroidNotificationDetails(
-          'water_reminder_channel',
-          'Su Hatırlatmaları',
-          channelDescription: 'Günlük su içme hatırlatmaları',
-          importance: Importance.high,
-          priority: Priority.high,
-        ),
+        android: _androidDetails,
         iOS: const DarwinNotificationDetails(
           presentAlert: true,
           presentBadge: true,
@@ -151,13 +168,7 @@ class NotificationService {
       body,
       scheduled,
       NotificationDetails(
-        android: AndroidNotificationDetails(
-          'water_reminder_channel',
-          'Su Hatırlatmaları',
-          channelDescription: 'Günlük su içme hatırlatmaları',
-          importance: Importance.high,
-          priority: Priority.high,
-        ),
+        android: _androidDetails,
         iOS: const DarwinNotificationDetails(
           presentAlert: true,
           presentBadge: true,
